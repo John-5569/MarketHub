@@ -1,3 +1,9 @@
 fastapi 
 pydantic
-pymongo
+pymongo[srv]
+uvicorn
+passlib[bcrypt]
+jwt
+email-validator
+python-dotenv
+
