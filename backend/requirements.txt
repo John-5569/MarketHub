@@ -6,4 +6,6 @@ passlib[bcrypt]
 jwt
 email-validator
 python-dotenv
-
+motor
+fastapi_mail
+redis
