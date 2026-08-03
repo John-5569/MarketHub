@@ -1,24 +1,27 @@
 from passlib.context import CryptContext
 from datetime import datetime, timedelta
-from cores.Settings import Settings
+from cores.settings import settings
 import jwt
-
+import random
 
 class Security:
 
     def __init__(self):
-        self.pwdContext = CryptContext(schemes = ["bcrypt"])
-        self.settings: Settings = Settings()
+        self.pwd_context = CryptContext(schemes = ["bcrypt"])
 
-    def hashedPassword(self, password: str) -> str:
-        return self.pwdContext.hash(password)
+    def hashed_password(self, password: str) -> str:
+        return self.pwd_context.hash(password)
 
-    def createVerificationToken(self, data: dict) -> str: 
+    def create_verification_token(self, data: dict) -> str: 
 
         payload = data.copy()
 
-        payload["exp"] = datetime.utcnow() + timedelta(minutes = self.settings.ACCESS_MINUTES)
+        payload["exp"] = datetime.utcnow() + timedelta(minutes = settings.ACCESS_MINUTES)
 
         payload["type"] = "access"
 
-        return jwt.encode(payload, self.settings.SECRET_KEY, algorithms = [self.settings.ALGORITHM])
+        return jwt.encode(payload, settings.SECRET_KEY, algorithms = [settings.ALGORITHM])
+
+
+    def generate_otp(self) -> str:
+        return str(random.randint(100000,999999))
